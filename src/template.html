@@ -6,6 +6,45 @@
     <title>TO DO</title>
 </head>
 <body>
+    <header> 
+        <!-- <h1>GREETINGS</h1> -->
+        <nav></nav>
+    </header> 
+    <main id="content"> 
+
+        <button type="button" id="addTask">Add Task</button>
+
+        <dialog id="dialog"> 
+            <form action="get">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required> 
+
+                <label for="date">Due Date:</label> 
+                <input type="date" id="date" name="date">
+
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description"> 
+
+                <label for="priority">Priority</label>
+                <select name="priority" id="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>  
+                <label for="category"></label>
+                <select name="category" id="category"> 
+                    <option value="myday"></option>
+                    <option value="inbox"></option>
+                </select>
+                <button type="reset" id="close">Close</button> 
+                <button type="submit" id="submit">Submit</button>
+            </form>
+        </dialog>
+        
+    </main> 
+
+    <footer>
+    </footer>
     
 </body>
 </html>
