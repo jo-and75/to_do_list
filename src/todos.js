@@ -1,14 +1,14 @@
 //todos.js
 const title = document.getElementById("title");
 const description = document.getElementById("description");
-const due_date = document.getElementById("due_date");
+const due_date = document.getElementById("date");
 const priority = document.getElementById("priority");
 const category = document.getElementById("category");
-const sidebar = document.getElementById("sidebar");
 const domElems = [title,description,due_date,priority];
+const content = document.getElementById("content");
 
 
-export const toDos= (function(){ 
+const toDos= (function(){ 
     const todoList = {Inbox:[]};  
 
     function getList(){ 
@@ -34,18 +34,19 @@ export const createTodo = function(){
         }
     } 
     addToList(toDos,task,getValue(category));
+    displayTasks();
 } 
 
-const addToList = function(list,task,category){ 
+const addToList = function(list,task,cat){ 
     const keys = list.getKeys(); 
 
     for (let i  = 0; i < keys.length; i++){ 
-        if (keys[i] == desc){ 
-            list.desc.push(task);
+        if (keys[i] == cat){ 
+            list.getList()[cat].push(task);
             return;
         } 
     } 
-    list.category = [task];
+    //list.cat = [task];
 }
 
 const getValue = function (domObj){ 
@@ -53,3 +54,22 @@ const getValue = function (domObj){
     return domObj.options[selectedIdx].value;
 }
 
+const displayTasks = function(){ 
+    const article = document.createElement("article");
+    let text = "";
+    let val = getValue(category)
+    // alert(val);
+    const obj = toDos.getList()[val]; 
+
+    for (let i = 0; i < obj.length; i++){ 
+        let hash = obj[i];
+        for (let key in hash){ 
+            if(key == "title" || key == "due_date"){ 
+                text += hash[key];
+            }
+        }
+    }
+    
+    article.textContent = text; 
+    content.appendChild(article);
+} // work on this - somewaht fixed, look at due date.
