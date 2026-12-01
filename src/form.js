@@ -1,16 +1,18 @@
 //form.js  
 
-const dialog = document.getElementById("dialog"); 
+export const dialog = document.getElementById("dialogTask"); 
 export const createTask = document.getElementById("addTask");
 export const closeForm = document.getElementById("close"); 
 export const submitForm = document.getElementById("submit");
+export const addProj = document.getElementById("addProj");
+export const submitProj = document.getElementById("submitProj");
 
 
-export const displayForm = function(){ 
-    dialog.style.display = "grid"; 
+export const displayForm = function(form){ 
+    form.style.display = "grid"; 
 } 
 
-export const hideForm = function(){ 
-    dialog.style.display = "none";
+export const hideForm = function(form){ 
+    form.style.display = "none";
 } 
 

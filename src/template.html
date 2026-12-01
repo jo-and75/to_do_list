@@ -12,9 +12,15 @@
     </header> 
     <main id="content"> 
 
+        <aside>
+            <p>Inbox</p> 
+            <h2>Add projects <button id="addProj">&#128935;</button></h2>
+            <ul id="projects"> 
+            </ul>
+        </aside>
         <button type="button" id="addTask">Add Task</button>
 
-        <dialog id="dialog"> 
+        <dialog id="dialogTask"> 
             <form action="get">
                 <label for="title">Title:</label>
                 <input type="text" id="title" name="title" required> 
@@ -41,6 +47,15 @@
             </form>
         </dialog>
         
+        <dialog id="dialogProj"> 
+            <form action="get">
+                <label for="name" id="name">Name</label>
+                <input type="text" id="name" name="name">  
+
+                <button type="submit" id="submitProj">Submit</button>
+            </form>
+        
+        </dialog>
     </main> 
 
     <footer>

@@ -1,17 +1,27 @@
 //index.js
-import {closeForm, displayForm, hideForm, submitForm, createTask} from "./form.js";  
+import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj} from "./form.js";  
 
 
-createTask.addEventListener('click',function(){ 
-    displayForm();
+addProj.addEventListener('click',function(){ 
+    displayForm(dialogProj);
 })
 
-submitForm.addEventListener('click',function(){
-    hideForm();
+submitProj.addEventListener('click',function(event){ 
+    event.preventDefault();
+    hideForm(dialogProj);
+})
+
+createTask.addEventListener('click',function(){ 
+    displayForm(dialog);
+})
+
+submitForm.addEventListener('click',function(event){
+    event.preventDefault();
+    hideForm(dialog);
 }) 
 
 closeForm.addEventListener('click',function(){
-    hideForm();
+    hideForm(dialog);
 })
 
 
