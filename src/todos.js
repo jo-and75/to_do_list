@@ -45,7 +45,7 @@ const addToList = function(list,task,cat){
             return;
         } 
     } 
-    //list.cat = [task];
+    list[cat] = [task];
 }
 
 const getValue = function (domObj){ 
@@ -70,8 +70,9 @@ const displayTasks = function(){
         }
 
         removeBtn.addEventListener('click',function(){ 
-            return i;
+            removeTask(i,val);
         })
+
         text.classList.add("tasktxt");
         removeBtn.classList.add("taskbtns");
         article.append(removeBtn,text);
@@ -82,4 +83,9 @@ const displayTasks = function(){
 
 const resetDOM = function(){ 
     content.innerHTML = "";
+} 
+
+const removeTask = function(idx,category){ 
+    toDos.getList()[category].splice(idx,1); 
+    displayTasks();
 }
