@@ -1,0 +1,6 @@
+.taskbtns{ 
+    width: 3vw; 
+    height: 3vh; 
+    border: solid black;
+    border-radius: 50px;
+}

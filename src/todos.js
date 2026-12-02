@@ -7,7 +7,6 @@ const category = document.getElementById("category");
 const domElems = [title,description,due_date,priority];
 const content = document.getElementById("content");
 
-
 const toDos= (function(){ 
     const todoList = {Inbox:[]};  
 
@@ -23,7 +22,7 @@ const toDos= (function(){
 })();  
 
 export const createTodo = function(){ 
-    let task = {}; 
+    let task = {};  
     task.id = crypto.randomUUID();
     for (let i = 0; i < domElems.length; i++){  
         let key = domElems[i].name;
@@ -55,21 +54,32 @@ const getValue = function (domObj){
 }
 
 const displayTasks = function(){ 
-    const article = document.createElement("article");
-    let text = "";
+    resetDOM();
     let val = getValue(category)
-    // alert(val);
     const obj = toDos.getList()[val]; 
 
     for (let i = 0; i < obj.length; i++){ 
+        const article = document.createElement("article");
+        const removeBtn = document.createElement("button");
+        const text = document.createElement("p");
         let hash = obj[i];
-        for (let key in hash){ 
-            if(key == "title" || key == "due_date"){ 
-                text += hash[key];
+        for (let key in hash){  
+            if(key == "title"){ 
+                text.textContent += hash[key];
             }
         }
+
+        removeBtn.addEventListener('click',function(){ 
+            return i;
+        })
+        text.classList.add("tasktxt");
+        removeBtn.classList.add("taskbtns");
+        article.append(removeBtn,text);
+        content.appendChild(article);
     }
-    
-    article.textContent = text; 
-    content.appendChild(article);
-} // work on this - somewaht fixed, look at due date.
+}
+
+
+const resetDOM = function(){ 
+    content.innerHTML = "";
+}

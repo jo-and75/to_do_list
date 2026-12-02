@@ -1,4 +1,5 @@
 //index.js
+import "./styles.css";
 import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj,createProj} from "./form.js";  
 import {createTodo} from "./todos.js";
 
