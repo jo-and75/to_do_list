@@ -1,5 +1,5 @@
 //form.js  
-
+import { createProj } from "./todos.js";
 export const dialog = document.getElementById("dialogTask"); 
 export const createTask = document.getElementById("addTask");
 export const closeForm = document.getElementById("close"); 
@@ -8,7 +8,7 @@ export const addProj = document.getElementById("addProj");
 export const submitProj = document.getElementById("submitProj"); 
 
 
-export const createProj = function(){  
+export const createProjBtn = function(){  
     const projList = document.getElementById("projects"); 
     const input = document.getElementById("name");  
     const btn = document.createElement("button");  
@@ -19,7 +19,9 @@ export const createProj = function(){
     projList.appendChild(btn);
 
     option.textContent = input.value;
-    category.appendChild(option);
+    category.appendChild(option); 
+
+    createProj(input.value);
 
 } // create project
 

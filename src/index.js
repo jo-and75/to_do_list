@@ -1,6 +1,6 @@
 //index.js
 import "./styles.css";
-import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj,createProj} from "./form.js";  
+import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj,createProjBtn} from "./form.js";  
 import {createTodo} from "./todos.js";
 
 addProj.addEventListener('click',function(){ 
@@ -9,7 +9,7 @@ addProj.addEventListener('click',function(){
 
 submitProj.addEventListener('click',function(event){ 
     event.preventDefault();
-    createProj();
+    createProjBtn();
     hideForm(dialogProj);
 })
 
@@ -26,5 +26,7 @@ submitForm.addEventListener('click',function(event){
 closeForm.addEventListener('click',function(){
     hideForm(dialog);
 })
+
+
 
 //Note: Hiding a form does not reset it.
