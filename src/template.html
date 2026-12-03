@@ -20,7 +20,7 @@
         <button type="button" id="addTask">Add Task</button>
 
         <dialog id="dialogTask"> 
-            <form action="get">
+            <form action="get" id="taskForm">
                 <label for="title">Title:</label>
                 <input type="text" id="title" name="title" required> 
 
@@ -46,10 +46,11 @@
         </dialog>
         
         <dialog id="dialogProj"> 
-            <form action="get">
+            <form action="get" id="projForm">
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name">  
 
+                <button type="reset" id="closeProj">Close</button> 
                 <button type="submit" id="submitProj">Submit</button>
             </form>
         </dialog>

@@ -1,7 +1,7 @@
 //index.js
 import "./styles.css";
-import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj,createProjBtn} from "./form.js";  
-import {createTodo} from "./todos.js";
+import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj,createProjBtn,closeProj,taskForm,projForm} from "./form.js";  
+import {createTodo,editModeOn,removedTask,reAddTask} from "./todos.js";
 
 addProj.addEventListener('click',function(){ 
     displayForm(dialogProj);
@@ -9,7 +9,8 @@ addProj.addEventListener('click',function(){
 
 submitProj.addEventListener('click',function(event){ 
     event.preventDefault();
-    createProjBtn();
+    createProjBtn(); //what is this
+    projForm.reset();
     hideForm(dialogProj);
 })
 
@@ -18,15 +19,27 @@ createTask.addEventListener('click',function(){
 })
 
 submitForm.addEventListener('click',function(event){
-    event.preventDefault();
+    event.preventDefault();  
     createTodo();
+    taskForm.reset();
+    hideForm(dialog);
+
+}) 
+
+closeForm.addEventListener('click',function(){ 
+    if (editModeOn == true){  
+        reAddTask(removedTask);
+        createTodo();
+    }
+    taskForm.reset()
     hideForm(dialog);
 }) 
 
-closeForm.addEventListener('click',function(){
-    hideForm(dialog);
+closeProj.addEventListener('click',function(){ 
+    projForm.reset();
+    hideForm(dialogProj);
 })
 
 
 
-//Note: Hiding a form does not reset it.
+

@@ -6,7 +6,9 @@ export const closeForm = document.getElementById("close");
 export const submitForm = document.getElementById("submit");
 export const addProj = document.getElementById("addProj");
 export const submitProj = document.getElementById("submitProj"); 
-
+export const closeProj = document.getElementById("closeProj"); 
+export const taskForm = document.getElementById("taskForm"); 
+export const projForm = document.getElementById("projForm");
 
 export const createProjBtn = function(){  
     const projList = document.getElementById("projects"); 
@@ -21,7 +23,7 @@ export const createProjBtn = function(){
     option.textContent = input.value;
     category.appendChild(option); 
 
-    createProj(input.value);
+    createProj(btn.textContent);
 
 } // create project
 
