@@ -7,8 +7,9 @@ const description = document.getElementById("description");
 const due_date = document.getElementById("date");
 const priority = document.getElementById("priority");
 const domElems = [title,description,due_date,priority];
-const content = document.getElementById("content"); 
 const categBtns = document.getElementById("projects"); 
+const content = document.getElementById("taskList");
+const categoryHeading = document.getElementById("categoryHeading");
 
 
 categBtns.addEventListener('click', function(event){ 
@@ -111,6 +112,7 @@ const populateFields = function(obj,categ,index){
 const displayTasks = function(category) {
     resetDOM();
     const obj = toDos.getList()[category];
+    categoryHeading.textContent = category;
 
     for (const task of obj) {
         const article = document.createElement("article");

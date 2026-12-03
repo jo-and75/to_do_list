@@ -85,11 +85,10 @@ aside h2 {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 30px;
+        color: var(--background);
+
 }
 
-aside h2{ 
-    color: var(--background);
-}
 #addProj {
     background: var(--sidebar-hover);
     color: var(--background);
