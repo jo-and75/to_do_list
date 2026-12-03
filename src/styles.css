@@ -1,6 +1,352 @@
-.taskbtns{ 
-    width: 3vw; 
-    height: 3vh; 
-    border: solid black;
-    border-radius: 50px;
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background: #f5f5f8;
+    --surface: #ffffff;
+    --sidebar: #202033;
+    --sidebar-hover: #34344d;
+    --primary: #7664d8;
+    --primary-hover: #6250c5;
+    --text: #252538;
+    --muted: #88889b;
+    --border: #e9e9ef;
+    --danger: #e46b76;
+    --radius: 12px;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", sans-serif;
+    font-size: 15px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 72px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 35px;
+}
+
+header::before {
+    content: "TASKFLOW";
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+main {
+    min-height: calc(100vh - 72px);
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 30px;
+    gap: 25px;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+aside {
+    grid-row: 1 / 3;
+    background: var(--sidebar);
+    color: white;
+    padding: 25px 18px;
+    border-radius: var(--radius);
+    min-height: calc(100vh - 132px);
+}
+
+aside h2 {
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+#addProj {
+    background: var(--sidebar-hover);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#addProj:hover {
+    background: var(--primary);
+}
+
+#projects {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#projects button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #c4c4d5;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#projects button:hover {
+    background: var(--sidebar-hover);
+    color: white;
+}
+
+/* =========================
+   ADD TASK BUTTON
+========================= */
+
+#addTask {
+    justify-self: start;
+    align-self: center;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#addTask:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   TASK CONTENT
+========================= */
+
+#content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: start;
+}
+
+#content article {
+    display: grid;
+    grid-template-columns: 38px 1fr 65px 65px;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 17px 20px;
+    min-height: 65px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+#content article:hover {
+    box-shadow: 0 5px 18px rgba(35, 35, 65, 0.06);
+    transform: translateY(-1px);
+}
+
+.tasktxt {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* =========================
+   TASK BUTTONS
+========================= */
+
+.remBtns,
+.editTaskBtns {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.remBtns {
+    background: #fff0f1;
+    color: var(--danger);
+}
+
+.remBtns::after {
+    content: "Delete";
+}
+
+.remBtns:hover {
+    background: var(--danger);
+    color: white;
+}
+
+.editTaskBtns {
+    background: #f0edff;
+    color: var(--primary);
+}
+
+.editTaskBtns::after {
+    content: "Edit";
+}
+
+.editTaskBtns:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================
+   DIALOGS
+========================= */
+
+dialog {
+    border: none;
+    border-radius: 16px;
+    padding: 30px;
+    width: min(450px, calc(100% - 32px));
+    background: var(--surface);
+    color: var(--text);
+    margin: auto;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+dialog::backdrop {
+    background: rgba(20, 20, 35, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+dialog form {
+    display: grid;
+    gap: 12px;
+}
+
+dialog label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fafafd;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+dialog input:focus,
+dialog select:focus {
+    border-color: var(--primary);
+}
+
+dialog button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+#submit,
+#submitProj {
+    background: var(--primary);
+    color: white;
+}
+
+#submit:hover,
+#submitProj:hover {
+    background: var(--primary-hover);
+}
+
+#close,
+#closeProj {
+    background: #eeeef3;
+    color: var(--text);
+}
+
+#close:hover,
+#closeProj:hover {
+    background: #dedee8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    display: none;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        padding: 16px;
+        gap: 18px;
+    }
+
+    aside {
+        grid-row: auto;
+        min-height: auto;
+    }
+
+    #projects {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    #projects button {
+        width: auto;
+    }
+
+    #content article {
+        grid-template-columns: 30px 1fr 55px 55px;
+        gap: 7px;
+        padding: 13px 10px;
+    }
 }
