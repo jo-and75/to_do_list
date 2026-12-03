@@ -1,13 +1,19 @@
 //index.js
 import "./styles.css";
-import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,submitProj,createProjBtn,closeProj,taskForm,projForm} from "./form.js";  
+import {closeForm, displayForm, hideForm, submitForm, createTask, addProj,dialog,createProjBtn,closeProj,taskForm,projForm} from "./form.js";  
 import {createTodo,editModeOn,removedTask,reAddTask} from "./todos.js";
 
+const isFormOpen = function(form) {
+    return form.style.display === "grid";
+}
+
 addProj.addEventListener('click',function(){ 
-    displayForm(dialogProj);
+    if (!isFormOpen(dialog)) {
+        displayForm(dialogProj);
+    }
 })
 
-submitProj.addEventListener('click',function(event){ 
+projForm.addEventListener('submit',function(event){ 
     event.preventDefault();
     createProjBtn(); //what is this
     projForm.reset();
@@ -15,10 +21,12 @@ submitProj.addEventListener('click',function(event){
 })
 
 createTask.addEventListener('click',function(){ 
-    displayForm(dialog);
+     if (!isFormOpen(dialogProj)) {
+        displayForm(dialog);
+    }
 })
 
-submitForm.addEventListener('click',function(event){
+taskForm.addEventListener('submit',function(event){
     event.preventDefault();  
     createTodo();
     taskForm.reset();

@@ -20,7 +20,8 @@ categBtns.addEventListener('click', function(event){
 
 content.addEventListener('click', function(event){ 
     if (event.target.classList.contains("remBtns")){ 
-        removeTask(event.target.getAttribute("data-idx"),event.target.getAttribute("data-category"));
+        removeTask(event.target.getAttribute("data-idx"),event.target.getAttribute("data-category")); 
+        displayTasks(event.target.getAttribute("data-category"));
     } else if (event.target.classList.contains("editTaskBtns")){ 
         editModeOn = true;
         editTask(event.target.getAttribute("data-id"),event.target.getAttribute("data-category"));
@@ -107,35 +108,50 @@ const populateFields = function(obj,categ,index){
     displayForm(dialog);
 }
 
-const displayTasks = function(category){ 
+const displayTasks = function(category) {
     resetDOM();
-    const obj = toDos.getList()[category]; 
+    const obj = toDos.getList()[category];
 
-    for (let i = 0; i < obj.length; i++){  
-        const editBtn = document.createElement("button");
+    for (const task of obj) {
         const article = document.createElement("article");
+        const heading = document.createElement("h3");
+        const description = document.createElement("p");
+        const date = document.createElement("span");
+        const priority = document.createElement("span");
+        const editBtn = document.createElement("button");
         const removeBtn = document.createElement("button");
-        const text = document.createElement("p");
-        let hash = obj[i];
-        for (let key in hash){  
-            if (key == "id"){ 
-                editBtn.setAttribute("data-id",hash[key]); 
-                editBtn.setAttribute("data-category",category);
-            } else if(key == "title"){ 
-                text.textContent += hash[key];
-            }
-        }
 
-        removeBtn.setAttribute("data-idx",i);
-        removeBtn.setAttribute("data-category",category);
+        heading.textContent = task.title;
+        description.textContent = task.description || "No description";
+        date.textContent = task.date
+            ? new Date(task.date + "T00:00:00").toLocaleDateString()
+            : "No due date";
 
-        text.classList.add("tasktxt");
-        removeBtn.classList.add("remBtns"); 
+        priority.textContent = task.priority;
+
+        editBtn.dataset.id = task.id;
+        editBtn.dataset.category = category;
+
+        removeBtn.dataset.idx = obj.indexOf(task);
+        removeBtn.dataset.category = category;
+
         editBtn.classList.add("editTaskBtns");
-        article.append(removeBtn,text,editBtn);
+        removeBtn.classList.add("remBtns");
+        priority.classList.add("priority", task.priority.toLowerCase());
+
+        const details = document.createElement("div");
+        details.classList.add("taskDetails");
+        details.append(date, priority);
+
+        const actions = document.createElement("div");
+        actions.classList.add("taskActions");
+        actions.append(editBtn, removeBtn);
+
+        article.append(heading, description, details, actions);
         content.appendChild(article);
     }
-} 
+};
+
 
 const resetDOM = function(){ 
     content.innerHTML = "";
@@ -143,9 +159,7 @@ const resetDOM = function(){
 
 const removeTask = function(idx,category){ 
     let removed = toDos.getList()[category].splice(idx,1); 
-    displayTasks(category);
-    console.log(removed); 
-    return removed[0];
+    return removed[0]; // Keep the removed task temporarily so cancelling an edit can restore it.
 } 
 
 export const createProj = function (projName){ 
